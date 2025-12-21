@@ -1,0 +1,602 @@
+/* 도움말 페이지 전용 스타일 */
+
+.help-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 60px);
+    min-width: 800px;
+}
+
+/* 좌측 사이드바 */
+.help-sidebar {
+    width: 280px;
+    min-width: 280px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #ddd;
+    padding: 20px 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.help-sidebar-section {
+    margin-bottom: 5px;
+}
+
+.help-sidebar-title {
+    padding: 12px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+    background-color: #e9ecef;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.help-sidebar-title:hover {
+    background-color: #dee2e6;
+}
+
+.help-sidebar-title.active {
+    background-color: #0275d8;
+    color: white;
+}
+
+.help-sidebar-title .arrow {
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.help-sidebar-title.collapsed .arrow {
+    transform: rotate(-90deg);
+}
+
+/* 서브메뉴 */
+.help-submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.help-submenu.expanded {
+    max-height: 10000px;
+    transition: max-height 0.5s ease-in;
+}
+
+.help-submenu li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.help-submenu a {
+    display: block;
+    padding: 5px 10px 5px 10px;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.help-submenu a:hover {
+    background-color: #f8f9fa;
+    color: #0275d8;
+    padding-left: 40px;
+}
+
+.help-submenu a.active {
+    background-color: #e7f3ff;
+    color: #0275d8;
+    font-weight: 500;
+    border-left: 3px solid #0275d8;
+}
+
+/* 우측 컨텐츠 영역 */
+.help-content {
+    flex: 1;
+    padding: 25px 30px;
+    background-color: white;
+}
+
+.help-content h1 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0275d8;
+}
+
+.help-content h2 {
+    font-size: 18px;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.help-content h3 {
+    font-size: 16px;
+    color: #555;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.help-content p {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.help-content ul {
+    margin: 10px 0;
+    padding-left: 25px;
+}
+
+.help-content li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+    color: #555;
+    font-size: 14px;
+}
+
+/* 용어 정의 스타일 */
+.term-definition {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-left: 4px solid #0275d8;
+    border-radius: 4px;
+}
+
+.term-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0275d8;
+    margin-bottom: 10px;
+}
+
+.term-content {
+    color: #555;
+    line-height: 1.8;
+}
+
+/* 참고 문서 스타일 */
+.reference-item {
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.reference-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.reference-link {
+    color: #0275d8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.reference-link:hover {
+    text-decoration: underline;
+}
+
+/* 팁 스타일 */
+.tip-box {
+    margin: 20px 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tip-box .tip-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.tip-box .tip-title {
+    font-weight: bold;
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 12px 20px;
+    margin: 0;
+    border-left: 4px solid #ffc107;
+}
+
+.tip-box .tip-content {
+    color: #555;
+    line-height: 1.8;
+    background-color: white;
+    padding: 15px 20px;
+    border: 1px solid #e0e0e0;
+    border-top: none;
+}
+
+/* 정보 박스 */
+.info-box {
+    margin: 20px 0;
+    padding: 15px 20px;
+    background-color: #d1ecf1;
+    border-left: 4px solid #0c5460;
+    border-radius: 4px;
+}
+
+.info-box .info-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.info-box .info-content {
+    color: #0c5460;
+    line-height: 1.6;
+}
+
+/* 경고 박스 */
+.warning-box {
+    margin: 20px 0;
+    padding: 15px 20px;
+    background-color: #f8d7da;
+    border-left: 4px solid #721c24;
+    border-radius: 4px;
+}
+
+.warning-box .warning-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.warning-box .warning-content {
+    color: #721c24;
+    line-height: 1.6;
+}
+
+/* 빈 컨텐츠 안내 */
+.empty-content {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-content-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.empty-content-text {
+    font-size: 18px;
+    color: #666;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+    .help-container {
+        flex-direction: column;
+    }
+    
+    .help-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .help-content {
+        padding: 20px;
+    }
+}
+
+/* 스크롤바 스타일 */
+.help-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.help-sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.help-sidebar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.help-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 검색 바 */
+.help-search {
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.help-search input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.help-search input:focus {
+    outline: none;
+    border-color: #0275d8;
+    box-shadow: 0 0 0 3px rgba(2, 117, 216, 0.1);
+}
+
+/* Article 링크 스타일 */
+.article-link {
+    color: #0275d8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.article-link:hover {
+    text-decoration: underline;
+}
+
+/* 컨텐츠 내 테이블 */
+.help-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.help-content table th,
+.help-content table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.help-content table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.help-content table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* PDF 뷰어 스타일 */
+.pdf-viewer-container {
+    width: 100%;
+}
+
+.pdf-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+}
+
+.pdf-viewer-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.pdf-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-download {
+    padding: 8px 16px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.btn-download:hover {
+    background-color: #218838;
+}
+
+.btn-close {
+    padding: 8px 16px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-close:hover {
+    background-color: #5a6268;
+}
+
+.pdf-viewer-content {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.pdf-viewer-content iframe {
+    display: block;
+    margin: 0 auto;
+}
+
+/* 참고 문헌 아이템 스타일 */
+.reference-item {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.reference-item h3 {
+    margin-top: 0;
+    color: #0275d8;
+    font-size: 18px;
+}
+
+.reference-item p {
+    margin: 10px 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.btn-view-pdf {
+    padding: 10px 20px;
+    background-color: #0275d8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.btn-view-pdf:hover {
+    background-color: #025aa5;
+}
+
+/* PDF 직접 표시 스타일 */
+.pdf-direct-viewer {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.pdf-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+.pdf-description {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.pdf-description strong {
+    color: #333;
+    font-size: 14px;
+}
+
+.btn-pdf-download {
+    padding: 6px 14px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: background-color 0.3s;
+    margin-left: 15px;
+}
+
+.btn-pdf-download:hover {
+    background-color: #218838;
+}
+
+.pdf-frame-container {
+    width: 100%;
+    height: 800px;
+    border: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    overflow: hidden;
+    background-color: #e9ecef;
+}
+
+.pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* Article 내용 스타일 */
+.article-content {
+    line-height: 1.6;
+}
+
+.article-content h3 {
+    color: #0275d8;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.article-content p {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.article-content .guideline-intro {
+    font-style: italic;
+    color: #666;
+    background-color: #f8f9fa;
+    padding: 10px 12px;
+    border-left: 3px solid #0275d8;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+/* Sources 박스 - 베이지색 */
+.sources-box {
+    background-color: #f5f5dc;
+    border: 1px solid #d4c5a9;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin-top: 20px;
+}
+
+.sources-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.sources-box ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.sources-box li {
+    margin-bottom: 6px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+}
+
+.sources-box li:before {
+    content: "•";
+    position: absolute;
+    left: 5px;
+    color: #999;
+}

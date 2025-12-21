@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAERI AP Helper</title>
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+    <div class="report-container">
+        <!-- 헤더 -->
+        <div class="report-header">
+            <div class="logo-section">
+                <img src="kaeri-logo.png" alt="KAERI Logo" class="report-logo">
+            </div>
+            <h1 class="report-title">추가의정서 신고 도우미 보고서</h1>
+            <div class="report-subtitle">Additional Protocol Declaration Helper Interview Report</div>
+        </div>
+
+        <!-- 보고서 정보 -->
+        <div class="report-info">
+            <table class="info-table">
+                <tr>
+                    <th>평가서 제목</th>
+                    <td id="reportInterviewName">-</td>
+                </tr>
+                <tr>
+                    <th>작성 일시</th>
+                    <td id="reportTimestamp">-</td>
+                </tr>
+                <tr>
+                    <th>작성 부서</th>
+                    <td>
+                        <input type="text" id="reportDepartment" class="input-field" placeholder="부서명을 입력하세요">
+                    </td>
+                </tr>
+                <tr>
+                    <th>작성자</th>
+                    <td>
+                        <input type="text" id="reportAuthor" class="input-field" placeholder="작성자명을 입력하세요">
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 구분선 -->
+        <div class="divider"></div>
+
+        <!-- 질문 및 답변 -->
+        <div class="report-content" id="reportContent">
+            <!-- JavaScript로 동적 생성 -->
+        </div>
+
+        <!-- 서명란 -->
+        <div class="signature-section no-print">
+            <div class="signature-box">
+                <div class="signature-label">작성자</div>
+                <div class="signature-line"></div>
+                <div class="signature-date">(서명)</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-label">검토자</div>
+                <div class="signature-line"></div>
+                <div class="signature-date">(서명)</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-label">승인자</div>
+                <div class="signature-line"></div>
+                <div class="signature-date">(서명)</div>
+            </div>
+        </div>
+
+        <!-- 하단 정보 -->
+        <div class="report-footer">
+            <p>본 보고서는 NNSA AP Declaration Helper를 기반으로 KAERI 버전으로 수정된 프로그램으로 작성되었습니다.</p>
+            <p>최종 신고 여부는 전문가의 검토를 거쳐 결정되어야 합니다.</p>
+        </div>
+    </div>
+
+    <!-- 버튼 영역 (인쇄 시 숨김) -->
+    <div class="action-bar no-print">
+        <button class="btn btn-primary" onclick="window.print()">인쇄</button>
+        <button class="btn btn-secondary" onclick="window.location.href='interview.html'">평가서로 돌아가기</button>
+    </div>
+
+    <script src="report.js"></script>
+</body>
+</html>

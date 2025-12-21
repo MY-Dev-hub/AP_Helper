@@ -1,0 +1,13 @@
+```
+
+**이렇게 수정:**
+```
+# 빌드 파일 제외
+dist/
+build/
+node_modules/
+
+# 기타
+.DS_Store
+.env
+*.log

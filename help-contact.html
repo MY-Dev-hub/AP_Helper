@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAERI AP Helper</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="help.css">
+    <style>
+        .help-banner-area {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 30px;
+            min-height: 46px;
+        }
+        .help-banner-area .resume-banner {
+            position: static;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .unified-sidebar {
+            width: 200px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 0;
+        }
+        .unified-menu-section {
+            margin-bottom: 15px;
+        }
+        .unified-menu-title {
+            padding: 12px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .unified-menu-title:hover {
+            background-color: #e9ecef;
+        }
+        .unified-menu-title.active {
+            background-color: #0275d8;
+            color: white;
+            border-color: #0275d8;
+        }
+        .help-main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        .help-page-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .contact-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .contact-section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .contact-section p {
+            color: #555;
+            line-height: 1.8;
+        }
+        .contact-section a {
+            color: #0275d8;
+            text-decoration: none;
+        }
+        .contact-section a:hover {
+            text-decoration: underline;
+        }
+        /* 평가서 작성 중 배너 (index.html 스타일과 동일하게) */
+        .help-banner-area {
+            background-color: white !important;
+            border-bottom: none !important;
+            padding: 20px 30px !important;
+            min-height: auto !important;
+        }
+        .help-banner-area .resume-banner {
+            position: static;
+            display: none;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px 20px;
+            margin: 0 auto;
+            max-width: 1400px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: none;
+        }
+        .help-banner-area .resume-banner.active {
+            display: flex;
+        }
+        .help-banner-area .resume-banner-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .help-banner-area .resume-banner-icon {
+            font-size: 24px;
+        }
+        .help-banner-area .resume-banner-text {
+            color: #0c5460;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .help-banner-area .btn-resume {
+            background-color: #0275d8;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .help-banner-area .btn-resume:hover {
+            background-color: #025aa5;
+        }
+        /* 왼쪽 메뉴 활성 색상 - 회색으로 변경 */
+        .unified-menu-title.active {
+            background-color: #6c757d !important;
+            color: white !important;
+            border-color: #6c757d !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <div class="logo">
+                <img src="kaeri-logo.png" alt="KAERI Logo" class="logo-img">
+            </div>
+            <h1 class="title">추가의정서 신고 도우미</h1>
+        </a>
+        <nav class="top-menu">
+            <a href="interview.html">평가서 작성</a>
+            <a href="#">다운로드</a>
+            <div class="help-menu-wrapper">
+                <a href="#" class="help-menu-toggle active" onclick="toggleHelpMenu(event)">도움말 ▼</a>
+                <div class="help-dropdown" id="helpDropdown">
+                    <a href="help-faq.html">자주 묻는 질문</a>
+                    <a href="help.html">도움말</a>
+                    <a href="help-contact.html">연락처</a>
+                </div>
+            </div>
+        </nav>
+        <button class="menu-button">☰</button>
+    </header>
+
+    <div class="help-banner-area">
+        <div class="resume-banner" id="resumeBanner">
+            <div class="resume-banner-content">
+                <span class="resume-banner-icon">📘</span>
+                <span class="resume-banner-text">평가서 작성 중입니다</span>
+            </div>
+            <button class="btn-resume" onclick="resumeInterview()">이어서 작성하기</button>
+        </div>
+    </div>
+
+    <div class="help-page-container">
+        <aside class="unified-sidebar">
+            <div class="unified-menu-section">
+                <div class="unified-menu-title" onclick="location.href='help-faq.html'">
+                    <span>📋 자주 묻는 질문</span>
+                </div>
+            </div>
+            <div class="unified-menu-section">
+                <div class="unified-menu-title" onclick="location.href='help.html'">
+                    <span>📖 도움말</span>
+                </div>
+            </div>
+            <div class="unified-menu-section">
+                <div class="unified-menu-title active">
+                    <span>📞 연락처</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="help-main-content">
+            <h1>연락처</h1>
+            
+            <div class="contact-section">
+                <h2>문의 안내</h2>
+                <p>
+                    추가의정서 신고 도우미(KAERI AP Helper)에 대한 문의사항이 있으시면 
+                    원자력통제실로 연락 주시기 바랍니다.
+                    <p><strong>전화: (T.####, ####)</strong></p>
+                </p>
+            </div>
+
+            <div class="contact-section">
+                <p>
+                    KAERI AP Helper - Version 1.0.0<br>
+                    <em>본 프로그램은 미국 NNSA(National Nuclear Security Administration)의 
+                    AP Declaration Helper를 기반으로 KAERI 버전으로 수정되었습니다.</em>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 진행 중 평가서 확인
+        function checkInProgressInterview() {
+            try {
+                const tempData = localStorage.getItem("currentInterview");
+                
+                if (tempData) {
+                    const data = JSON.parse(tempData);
+                    
+                    if (data.answers && Object.keys(data.answers).length > 0) {
+                        const banner = document.getElementById("resumeBanner");
+                        if (banner) {
+                            banner.classList.add("active");
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error("진행 중 평가서 확인 오류:", error);
+            }
+        }
+
+        // 이어서 작성하기
+        function resumeInterview() {
+            window.location.href = "interview.html";
+        }
+
+        // 페이지 로드 시 배너 확인
+        window.addEventListener("DOMContentLoaded", function() {
+            checkInProgressInterview();
+        });
+    </script>
+</body>
+</html>

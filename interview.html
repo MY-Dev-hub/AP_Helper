@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAERI AP Helper</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <div class="logo">
+                <img src="kaeri-logo.png" alt="KAERI Logo" class="logo-img">
+            </div>
+            <h1 class="title">추가의정서 신고 도우미</h1>
+        </a>
+        
+        <!-- 오른쪽 상단 메뉴 -->
+        <nav class="top-menu">
+            <a href="interview.html" class="active">평가서 작성</a>
+            <a href="#">다운로드</a>
+            <div class="help-menu-wrapper">
+                <a href="#" class="help-menu-toggle" onclick="toggleHelpMenu(event)">도움말 ▼</a>
+                <div class="help-dropdown" id="helpDropdown">
+                    <a href="help-faq.html">자주 묻는 질문</a>
+                    <a href="help.html">도움말</a>
+                    <a href="help-contact.html">연락처</a>
+                </div>
+            </div>
+        </nav>
+        
+        <button class="menu-button">☰</button>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <div class="interview-container">
+        <!-- 왼쪽 메인 영역 -->
+        <main class="interview-main">
+            <!-- 평가서 정보 (제목 입력만) -->
+            <section class="question-section" id="interview-info" style="padding-bottom: 15px; margin-bottom: 20px;">
+                <h3 class="section-title" style="margin-bottom: 15px;">평가서 정보</h3>
+                
+                <div class="question-item" style="display: flex; align-items: center; gap: 15px; margin-bottom: 0;">
+                    <label for="interviewName" style="font-weight: 500; white-space: nowrap;">
+                        평가서 제목:
+                    </label>
+                    <input 
+                        type="text" 
+                        id="interviewName" 
+                        name="interviewName" 
+                        class="interview-name-input"
+                        style="flex: 1; max-width: 500px;"
+                        placeholder="평가서 제목을 입력하세요"
+                    >
+                </div>
+            </section>
+
+            <!-- 핵연료주기 연구 및 개발 섹션 -->
+            <section class="question-section" id="nuclear-fuel-cycle">
+                <h3 class="section-title">핵연료주기 연구 및 개발</h3>
+                
+                <!-- 메인 질문 -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 <a href="help.html#glossary-activity" class="link">활동</a>이 다음 중 하나의 공정 또는 시스템 개발 측면과 구체적으로 관련된 
+                            <a href="help.html#glossary-rnd-activities" class="link">핵연료 주기 관련 연구 개발</a>과 관련이 있습니까?
+                        </label>
+                    </div>
+                    
+                    <!-- 설명용 불릿 포인트 (체크박스 없음!) -->
+                    <div class="info-bullets">
+                        <ul>
+                            <li>핵물질의 <a href="help.html#glossary-conversion" class="link">변환</a></li>
+                            <li>핵물질의 <a href="help.html#glossary-enrichment" class="link">농축</a></li>
+                            <li><a href="help.html#glossary-fuel-fabrication" class="link">핵연료 제조</a></li>
+                            <li><a href="help.html#glossary-reactor" class="link">원자로</a></li>
+                            <li><a href="help.html#glossary-critical-facility" class="link">임계 시설</a></li>
+                            <li>사용후핵연료 <a href="help.html#glossary-reprocessing" class="link">재처리</a></li>
+                            <li>
+                                플루토늄, <a href="help.html#glossary-heu" class="link">고농축 우라늄</a> 또는 
+                                우라늄-233을 포함하는 중준위 또는 고준위 폐기물의 처리 
+                                (저장 또는 처분을 위한 원소의 분리를 포함하지 않는 재포장 또는 
+                                조건화는 제외)
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Yes/No 답변 -->
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q0-main" value="yes" onchange="handleMainQuestionChange(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q0-main" value="no" onchange="handleMainQuestionChange(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 1 (비활성화 시작) -->
+                <div class="question-item sub-question" data-parent="q0-main" data-sub-level="1">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 연구 개발 활동이 <a href="help.html#glossary-nuclear-material" class="link">핵물질</a>을 포함합니까?
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-rnd-nuclear-material" class="link">R&D 활동 및 핵물질 - 무엇을 신고해야 합니까?</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q0-1" value="yes" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q0-1" value="no" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 2 (비활성화 시작) -->
+                <div class="question-item sub-question" data-parent="q0-main" data-sub-level="2">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 연구 개발 활동이 국가에 의해 승인되었거나, 통제되거나, 국가를 대신하여 
+                            수행되거나, 부분적으로 또는 전체적으로 국가의 자금 지원을 받았습니까?
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-rnd-state-control" class="link">R&D 활동에서의 국가 관여</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q0-2" value="yes" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q0-2" value="no" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 3 (비활성화 시작) -->
+                <div class="question-item sub-question" data-parent="q0-main" data-sub-level="3">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 연구 개발 활동이 <a href="help.html#glossary-enrichment-process" class="link">농축</a>, 
+                            사용후핵연료 <a href="help.html#glossary-reprocessing" class="link">재처리</a>, 또는 플루토늄, 
+                            <a href="help.html#glossary-heu" class="link">고농축 우라늄</a>, 또는 
+                            우라늄-233을 포함하는 중준위 또는 고준위 폐기물의 처리와 구체적으로 관련이 있습니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q0-3" value="yes" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q0-3" value="no" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 건물 및 부지 섹션 -->
+            <section class="question-section" id="buildings">
+                <h3 class="section-title">건물 및 부지</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            귀하의 구역, 장소 또는 건물이 <a href="help.html#glossary-facility" class="link">시설</a> 또는 
+                            <a href="help.html#glossary-lof" class="link">시설 외 장소</a>(LOF)에 대한 설계 정보에서 
+                            <a href="help.html#glossary-site" class="link">부지</a>로 식별됩니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q1" value="yes" onchange="handleBuildingsQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q1" value="no" onchange="handleBuildingsQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 제조, 조립 및 건설 섹션 -->
+            <section class="question-section" id="manufacturing">
+                <h3 class="section-title">제조, 조립 및 건설</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이 다음 중 하나의 핵연료 주기 관련 제조, 조립 또는 건설 활동과 관련이 있습니까?
+                        </label>
+                    </div>
+                    
+                    <!-- 15개 불릿 포인트 (메인1 스타일) -->
+                    <div class="info-bullets">
+                        <ul>
+                            <li><a href="#" class="link">원심분리기 로터 튜브</a>의 제조 또는 <a href="#" class="link">가스 원심분리기</a>의 조립?</li>
+                            <li><a href="#" class="link">확산 장벽</a>의 제조?</li>
+                            <li><a href="#" class="link">레이저 기반 시스템</a>의 제조 또는 조립?</li>
+                            <li><a href="#" class="link">전자기 동위원소 분리기</a>의 제조 또는 조립?</li>
+                            <li><a href="#" class="link">컬럼</a> 또는 <a href="#" class="link">추출 장비</a>의 제조 또는 조립?</li>
+                            <li><a href="#" class="link">공기역학적 분리 노즐</a> 또는 <a href="#" class="link">와류관</a>의 제조?</li>
+                            <li><a href="#" class="link">우라늄 플라즈마 생성 시스템</a>의 제조 또는 조립?</li>
+                            <li><a href="#" class="link">지르코늄 튜브</a>의 제조?</li>
+                            <li><a href="#" class="link">중수</a> 또는 <a href="#" class="link">중수소</a>의 제조 또는 고도화?</li>
+                            <li><a href="#" class="link">핵등급 흑연</a>의 제조?</li>
+                            <li><a href="#" class="link">조사된 연료용 플라스크</a>의 제조?</li>
+                            <li><a href="#" class="link">원자로 제어봉</a>의 제조?</li>
+                            <li><a href="#" class="link">임계 안전 탱크 및 용기</a>의 제조?</li>
+                            <li><a href="#" class="link">조사된 핵연료 요소 절단 기계</a>의 제조?</li>
+                            <li><a href="#" class="link">핫셀</a>의 건설?</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Yes/No 답변 -->
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q2" value="yes" onchange="handleManufacturingQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q2" value="no" onchange="handleManufacturingQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 광산 및 농축 플랜트 섹션 -->
+            <section class="question-section" id="mines">
+                <h3 class="section-title">광산 및 농축 플랜트</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이 다음 중 하나와 관련이 있습니까?
+                        </label>
+                    </div>
+                    
+                    <!-- 참고용 불릿 포인트 (메인1 스타일) -->
+                    <div class="info-bullets">
+                        <ul>
+                            <li><a href="#" class="link">우라늄</a>의 채광 또는 농축?</li>
+                            <li><a href="#" class="link">토륨</a>의 농축?</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Yes/No 답변 -->
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q13" value="yes" onchange="handleMinesQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q13" value="no" onchange="handleMinesQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 핵원료물질 섹션 -->
+            <section class="question-section" id="source-material">
+                <h3 class="section-title">핵원료물질</h3>
+                
+                <!-- 메인 질문 (q14) -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이나 장소가 핵연료 제조나 동위원소 농축에 적합한 조성과 순도에 
+                            도달하지 않은 <a href="#" class="link">핵원료물질</a>을 사용, 저장, 수출, 
+                            수입 또는 보유하거나 관련됩니까?
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-source-material-why" class="link">핵원료물질에 대한 정보 수집 목적은 무엇입니까?</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q14" value="yes" onchange="handleSourceMaterialMainQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q14" value="no" onchange="handleSourceMaterialMainQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 5-1 (q14-1) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q14" data-sub-level="1">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이러한 <a href="#" class="link">핵원료물질</a>이 이 장소에 있습니까? 
+                            (핵 또는 비핵 용도 여부 무관)
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-source-material-quantities" class="link">재고량 신고에 최소 수량 기준이 없는 이유는?</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q14-1" value="yes" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q14-1" value="no" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 5-2 (q14-2) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q14" data-sub-level="2">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 활동이나 장소가 이러한 <a href="#" class="link">핵원료물질</a>을 
+                            비핵 목적으로 국가 밖으로 수출한 적이 있습니까?
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-source-material-exports" class="link">이 수출 정보 수집 목적은?</a><br>
+                        💡: <a href="help.html#tip-source-material-quantities" class="link">수출 신고에 최소 수량 기준이 없는 이유는?</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q14-2" value="yes" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q14-2" value="no" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 5-3 (q14-3) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q14" data-sub-level="3">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 활동이나 장소가 이러한 <a href="#" class="link">핵원료물질</a>을 
+                            비핵 목적으로 국가 안으로 수입한 적이 있습니까?
+                        </label>
+                    </div>
+                    <p class="tip-text">
+                        💡: <a href="help.html#tip-source-material-exports" class="link">이 수입 정보 수집 목적은?</a><br>
+                        💡: <a href="help.html#tip-source-material-quantities" class="link">수입 신고에 최소 수량 기준이 없는 이유는?</a>
+                    </p>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q14-3" value="yes" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q14-3" value="no" onchange="handleSourceMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 안전조치 면제 핵물질 섹션 -->
+            <section class="question-section" id="exempted-material">
+                <h3 class="section-title">안전조치 면제 핵물질</h3>
+                
+                <!-- 메인 질문 (q22) -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이 (국가의) <a href="#" class="link">포괄적 안전조치협정</a>에 따라 
+                            안전조치에서 특별히 면제된 물질을 다룬 적이 있습니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q22" value="yes" onchange="handleExemptedMaterialMainQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q22" value="no" onchange="handleExemptedMaterialMainQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 6-1 (q22-1) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q22" data-sub-level="1">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 활동이 (국가의) 포괄적 안전조치협정 <a href="#" class="link">Article 37</a>에 
+                            따라 안전조치에서 면제된 핵물질을 사용, 저장 또는 보유하거나 관련됩니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q22-1" value="yes" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q22-1" value="no" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 6-2 (q22-2) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q22" data-sub-level="2">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이 활동이 (국가의) 포괄적 안전조치협정 <a href="#" class="link">Article 36(b)</a>에 
+                            따라 안전조치에서 면제된 핵물질을 사용, 저장 또는 보유하거나 관련됩니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2" value="yes" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2" value="no" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 6-2-1 (q22-2-1) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q22-2" data-sub-level="2-1">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            Article 36(b) 면제 핵물질이 <a href="#" class="link">비핵 최종 사용 형태</a>입니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2-1" value="yes" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2-1" value="no" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 서브 질문 6-2-1-1 (q22-2-1-1) - 비활성화 시작 -->
+                <div class="question-item sub-question" data-parent="q22-2-1" data-sub-level="2-1-1">
+                    <div class="question-text">
+                        <span class="checkbox">☐</span>
+                        <label class="disabled-label">
+                            이러한 Article 36(b) 면제 물질의 양이 (국가의) 포괄적 안전조치협정 
+                            <a href="#" class="link">Article 37</a>에 명시된 수량을 초과합니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2-1-1" value="yes" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q22-2-1-1" value="no" onchange="handleExemptedMaterialSubQuestion(this)" disabled>
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 중·고준위 폐기물 섹션 -->
+            <section class="question-section" id="waste">
+                <h3 class="section-title">중·고준위 폐기물</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이 (국가의) <a href="#" class="link">포괄적 안전조치협정</a> Article 11에 
+                            따라 안전조치가 종료된 <a href="#" class="link">플루토늄</a>, 
+                            <a href="#" class="link">고농축 우라늄</a>, 또는 
+                            <a href="#" class="link">우라늄-233</a>을 포함하는 
+                            <a href="#" class="link">고준위 폐기물</a>을 사용, 저장 또는 추가 처리합니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q28" value="yes" onchange="handleWasteQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q28" value="no" onchange="handleWasteQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 수출 섹션 -->
+            <section class="question-section" id="exports">
+                <h3 class="section-title">수출</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            이 활동이 다음 중 하나의 핵연료 주기 관련 장비 또는 물질을 국가 밖으로 
+                            수출하는 것과 관련이 있습니까?
+                        </label>
+                    </div>
+                    
+                    <!-- 7개 불릿 포인트 -->
+                    <div class="info-bullets">
+                        <ul>
+                            <li><a href="#" class="link">원자로</a> 또는 그 장비?</li>
+                            <li>원자로용 <a href="#" class="link">비핵 물질</a>?</li>
+                            <li><a href="#" class="link">조사된 핵연료 요소 재처리 플랜트</a> 또는 특별히 설계되거나 준비된 장비?</li>
+                            <li><a href="#" class="link">핵연료 요소 제조 플랜트</a>?</li>
+                            <li><a href="#" class="link">우라늄 동위원소 분리 플랜트</a> 또는 분석 기기를 제외하고 특별히 설계되거나 준비된 장비?</li>
+                            <li><a href="#" class="link">중수</a>, <a href="#" class="link">중수소</a>, 또는 중수소 화합물 생산 플랜트 또는 특별히 설계되거나 준비된 장비?</li>
+                            <li><a href="#" class="link">우라늄 전환 플랜트</a> 또는 특별히 설계되거나 준비된 장비?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q35" value="yes" onchange="handleExportsQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q35" value="no" onchange="handleExportsQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10개년 계획 섹션 -->
+            <section class="question-section" id="ten-year-plans">
+                <h3 class="section-title">10개년 계획</h3>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="checkbox">☑</span>
+                        <label>
+                            (국가의) 적절한 권한 기관에 의해 승인된, 
+                            <a href="#" class="link">핵연료 주기</a> 개발 또는 
+                            핵연료 주기 관련 <a href="#" class="link">연구 개발 활동</a>과 관련된 
+                            향후 10년간의 계획이 있습니까?
+                        </label>
+                    </div>
+                    <div class="answer-options">
+                        <label class="radio-label">
+                            <input type="radio" name="q36" value="yes" onchange="handleTenYearPlansQuestion(this)">
+                            <span>예</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="q36" value="no" onchange="handleTenYearPlansQuestion(this)">
+                            <span>아니오</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+            <!-- 진행 버튼 -->
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="history.back()">이전</button>
+                <button class="btn btn-primary" onclick="showResults()">결과 보기</button>
+                <button class="btn btn-secondary" onclick="saveInterview()">파일로 저장</button>
+                <button class="btn btn-secondary" onclick="resetInterview()">초기화</button>
+            </div>
+        </main>
+
+        <!-- 오른쪽 사이드바 -->
+        <aside class="interview-sidebar">
+            <!-- 옵션 -->
+            <div class="sidebar-section">
+                <h4>옵션</h4>
+                <ul class="options-list">
+                    <li><a href="#" onclick="restartInterview(); return false;">초기화</a></li>
+                    <li><a href="#" onclick="previewReport(); return false;">보고서 미리보기</a></li>
+                </ul>
+            </div>
+
+            <!-- 평가 결과 -->
+            <div class="sidebar-section">
+                <h4>평가 결과</h4>
+                <p class="result-status" id="resultStatus">질문에 답변하면 결과가 여기에 표시됩니다.</p>
+                <ul class="result-links">
+                    <!--<li><a href="#" class="link">자세한 내용 보기</a></li> -->
+                    <li>
+                        <a href="#" class="link">신고 대상 항목</a>
+                        <ul class="likely-list" id="likelyList" style="margin-top: 8px; padding-left: 15px;">
+                            <!-- 동적으로 채워짐 -->
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="link">신고 불필요 항목</a>
+                        <ul class="unlikely-list" id="unlikelyList" style="margin-top: 8px; padding-left: 15px;">
+                            <!-- 동적으로 채워짐 -->
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 미완료 -->
+            <div class="sidebar-section">
+                <h4>미완료</h4>
+                <ul class="incomplete-list" id="incompleteList">
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(i)">2.a.(i)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(iii)">2.a.(iii)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(iv)">2.a.(iv)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(v)">2.a.(v)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(vi)">2.a.(vi)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(vii)">2.a.(vii)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(viii)">2.a.(viii)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(ix)">2.a.(ix)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.a.(x)">2.a.(x)</a></li>
+                    <li><a href="#" class="link ap-clause" data-clause="2.b.(i)">2.b.(i)</a></li>
+                </ul>
+            </div>
+
+            <!-- 추가 정보 -->
+            <div class="sidebar-section">
+                <h4>추가 정보</h4>
+                <ul class="info-links">
+                    <li><a href="#" class="link">추가의정서란?</a></li>
+                    <li><a href="#" class="link">신고 의무</a></li>
+                    <li><a href="#" class="link">용어 사전</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="interview.js"></script>
+</body>
+</html>
