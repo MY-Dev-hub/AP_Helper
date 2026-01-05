@@ -128,7 +128,7 @@ function handleMainQuestionChange(radio) {
         for (let i = 1; i < subQuestions.length; i++) {
             disableSubQuestion(subQuestions[i]);
         }
-        
+        // 
         // 이 질문 관련 결과만 초기화
         clearSpecificResults(managedClauses);
     } else if (value === 'no') {
@@ -588,6 +588,11 @@ function setFinalResult(type, clauses) {
     if (type === 'likely') {
         // 신고 대상 항목 목록에 추가
         addToLikelyList(clauses);
+
+        // 신고 대상 팝업 표시
+        const clauseText = clauses.join(', ');
+        alert(`🔴 신고 대상 항목\n\n조항: ${clauseText}\n\n⚠️ ANSIM으로 접속해서 신고하십시오.`);
+    
     } else if (type === 'unlikely') {
         // 신고 불필요 항목 목록에 추가
         addToUnlikelyList(clauses);

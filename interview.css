@@ -357,7 +357,7 @@
 /* 평가 결과 섹션 강조 */
 .sidebar-section:has(#resultStatus),
 .sidebar-section:has(.result-links) {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, #7093b6 0%, #e9ecef 100%);
     border: 2px solid #dee2e6;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
